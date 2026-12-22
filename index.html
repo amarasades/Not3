@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>not3 · n3twork</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #242422;
+      font:
+        15px Arial,
+        sans-serif;
+      --red: #ec5037;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 0;
+      background: none;
+    }
+    button {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 9px;
+      border-radius: 9px;
+    }
+    button:hover,
+    .active {
+      background: #0000000c;
+    }
+    svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 1.8;
+      flex: none;
+    }
+    aside {
+      background: #f8f8f6;
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 235px;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 19px;
+      border-right: 1px solid #ecece8;
+      overflow: auto;
+      z-index: 2;
+    }
+    strong {
+      font-size: 32px;
+      letter-spacing: -2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 12px 35px;
+    }
+    strong svg {
+      width: 36px;
+      height: 36px;
+    }
+    aside button {
+      justify-content: start;
+      padding: 12px 14px;
+      width: 100%;
+      color: #52524e;
+      gap: 13px;
+      font-weight: 500;
+    }
+    aside .active {
+      background: #eaeae6;
+      color: #171715;
+      font-weight: bold;
+    }
+    small {
+      margin-left: auto;
+      color: #81817b;
+      font-weight: 400;
+    }
+    .primary {
+      background: var(--red);
+      color: white;
+      justify-content: center;
+      font-weight: bold;
+      padding: 13px 18px;
+    }
+    .primary:hover {
+      background: #d6422c;
+    }
+    aside .primary {
+      margin-bottom: 24px;
+    }
+    hr {
+      width: 100%;
+      border: 0;
+      border-top: 1px solid #deded9;
+      margin: 21px 0;
+    }
+    label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #84847e;
+      font: bold 11px Arial;
+      letter-spacing: 1.4px;
+      margin: 6px 13px 12px;
+    }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin: 0 5px;
+    }
+    main {
+      margin-left: 235px;
+      padding: 0 4vw;
+    }
+    header,
+    .row,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header {
+      height: 94px;
+      border-bottom: 1px solid #eee;
+    }
+    header label {
+      background: #f7f7f5;
+      border-radius: 10px;
+      margin: 0 auto 0 0;
+      padding: 12px 15px;
+      gap: 9px;
+      width: min(410px, 50%);
+      font: 14px Arial;
+      letter-spacing: 0;
+    }
+    input {
+      width: 100%;
+      outline: none;
+      min-width: 0;
+    }
+    kbd {
+      white-space: nowrap;
+    }
+    h1 {
+      font-size: 36px;
+      letter-spacing: -1.6px;
+      margin: 0 auto 0 0;
+    }
+    #bar {
+      margin: 40px 0 26px;
+    }
+    .toggle {
+      border: 1px solid #e8e8e5;
+      border-radius: 10px;
+      padding: 3px;
+      display: flex;
+      margin-left: 10px;
+    }
+    .toggle button {
+      padding: 7px;
+    }
+    .toggle .active {
+      background: #efefeb;
+    }
+    #grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      padding-bottom: 40px;
+    }
+    article {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 19px;
+      padding: 22px;
+      min-height: 274px;
+      cursor: pointer;
+      transition: transform 0.15s;
+      overflow: hidden;
+    }
+    article:hover {
+      transform: translateY(-3px);
+    }
+    article button {
+      padding: 5px;
+    }
+    article .row {
+      margin: -3px -6px 0 0;
+    }
+    .tag {
+      font-size: 12px;
+      background: #ffffff80;
+      border-radius: 20px;
+      padding: 6px 11px;
+      margin-right: auto;
+      font-weight: 600;
+    }
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.7px;
+      margin: 18px 0 9px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    p {
+      line-height: 1.55;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+      margin: 0;
+      color: #40403c;
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .art {
+      width: 125px;
+      height: 84px;
+      align-self: end;
+      margin: 5px 0 -18px;
+      transform: rotate(-6deg);
+    }
+    footer {
+      margin-top: auto;
+      padding-top: 16px;
+      font-size: 12px;
+      color: #55554e;
+    }
+    footer button {
+      margin-left: auto;
+    }
+    #grid.list {
+      grid-template-columns: 1fr;
+    }
+    .list article {
+      min-height: 0;
+    }
+    .list .art {
+      display: none;
+    }
+    .list p {
+      -webkit-line-clamp: 1;
+    }
+    dialog {
+      border: none;
+      border-radius: 20px;
+      width: min(550px, 94vw);
+      padding: 26px;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #18181855;
+    }
+    textarea {
+      width: 100%;
+      height: 34vh;
+      resize: vertical;
+      outline: none;
+      line-height: 1.6;
+    }
+    #title {
+      font-size: 26px;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+    dialog input[type="url"] {
+      border: 1px solid #aaa;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 16px 0;
+    }
+    #menu {
+      display: none;
+    }
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      background: #222;
+      color: white;
+      border-radius: 10px;
+      padding: 14px;
+      transform: translateX(-50%);
+      z-index: 5;
+    }
+    #toast:empty {
+      display: none;
+    }
+    #profile {
+      margin-top: auto;
+      padding-top: 30px;
+    }
+    .avatar {
+      background: #282825;
+      color: white;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    @media (max-width: 1100px) {
+      #grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 800px) {
+      aside {
+        display: none;
+      }
+      aside.open {
+        display: flex;
+        box-shadow: 0 0 0 100vw #0004;
+      }
+      main {
+        margin: 0;
+      }
+      #menu {
+        display: flex;
+      }
+      header {
+        height: 74px;
+      }
+      #bar {
+        margin: 24px 0;
+      }
+      h1 {
+        font-size: 27px;
+      }
+      kbd {
+        display: none;
+      }
+    }
+    @media (max-width: 570px) {
+      #grid {
+        grid-template-columns: 1fr;
+      }
+      #sort {
+        font-size: 0;
+        gap: 0;
+      }
+      header button {
+        font-size: 12px;
+        gap: 4px;
+        padding: 6px;
+      }
+      article {
+        min-height: 238px;
+      }
+    }
+  </style>
+  <aside id="side"></aside>
+  <main>
+    <header>
+      <button id="menu" onclick="side.classList.toggle('open')" title="Menu">
+        <i data-lucide="menu"></i></button
+      ><label
+        ><i data-lucide="search"></i
+        ><input id="q" placeholder="Search notes..." type="search" /><kbd
+          >⌘ K</kbd
+        ></label
+      ><button onclick="connect()">
+        <i data-lucide="table-2"></i>tabl3<i data-lucide="chevron-down"></i>
+      </button>
+    </header>
+    <div class="row" id="bar">
+      <h1 id="heading"></h1>
+      <button
+        id="sort"
+        onclick="
+          reverse = !reverse;
+          render();
+        "
+      ></button>
+      <div class="toggle">
+        <button
+          id="tiles"
+          title="Grid"
+          onclick="
+            list = false;
+            render();
+          "
+        >
+          <i data-lucide="layout-grid"></i></button
+        ><button
+          id="rows"
+          title="List"
+          onclick="
+            list = true;
+            render();
+          "
+        >
+          <i data-lucide="list"></i>
+        </button>
+      </div>
+    </div>
+    <div id="grid"></div>
+  </main>
+  <dialog id="modal"></dialog>
+  <div role="status" id="toast"></div>
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</html>
