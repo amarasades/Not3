@@ -2,7 +2,7 @@
 
 [Open Not3 in Safari](https://amarasades.github.io/Not3/) · [N3twork dashboard](https://amarasades.github.io/n3twork-web/) · [Open Tabl3](https://amarasades.github.io/tabl3/)
 
-Write a note in a browser and take it with you as a single `.not3` file. No account, package install or build step is required.
+Not3 has desktop and browser editions. This folder contains the browser version. Keep desktop packaging and native file handling in the desktop release. Use a single `.not3` file to move a note between compatible versions. The browser edition requires no account, package installation or build step.
 
 ## Try it
 
@@ -30,10 +30,10 @@ The share screen shows the paired device’s current board access when available
 
 ## Publishing
 
-Use GitHub Pages from the root of the branch containing `index.html`. The path is case-sensitive. Keep the capital N in `/Not3/`. For a free public release, the repository must be public and Pages must be enabled. See [the release rule](AGENTS.md). Bump the Not3 cache name in `sw.js` after changing any shell asset.
+Use GitHub Pages from the root of `main`. The path is case-sensitive. Keep the capital N in `/Not3/`. For a free public release, the repository must be public and Pages must be enabled. See [the release rule](AGENTS.md). Bump the Not3 cache name in `sw.js` after changing any shell asset.
 
 ## Checks
 
-Run `node --test tests/not3-file.test.js` with a current Node.js installation. No dependencies are required. Before publishing, try the example on a phone, save it to Files, reopen it and send it to a test board. Verify Cancel and Undo, including with a long note.
+Run `node --test tests/not3-file.test.js` with a current Node.js installation. No dependencies are required. Before publishing, try the example on a phone, save it to Files, reopen it and send it to a test board. Verify Cancel and Undo, including with a long note. Test the desktop edition separately with a browser-created note, and reopen a desktop export in Safari.
 
 Not3 is [MIT licensed](LICENSE). Icons are bundled under the [Lucide licence](lucide-LICENSE.txt).
