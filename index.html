@@ -4,6 +4,12 @@
     name="viewport"
     content="width=device-width,initial-scale=1"
   /><title>not3 · n3twork</title>
+  <meta name="theme-color" content="#f8f8f6">
+  <meta name="apple-mobile-web-app-title" content="Not3">
+  <link rel="icon" href="icon.svg">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <script defer src="offline.js"></script>
   <style>
     * {
       box-sizing: border-box;
@@ -12,8 +18,7 @@
       margin: 0;
       color: #242422;
       font:
-        15px Arial,
-        sans-serif;
+        15px system-ui, sans-serif;
       --red: #ec5037;
     }
     button,
@@ -93,11 +98,40 @@
       font-weight: bold;
       padding: 13px 18px;
     }
+    button.primary { background-color: #ce3c26; }
     .primary:hover {
       background: #d6422c;
     }
     aside .primary {
-      margin-bottom: 24px;
+      margin-bottom: 4px;
+    }
+    .openFile {
+      margin-bottom: 13px;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #storageWarning {
+      background: #ffebae;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+    .editorActions {
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .editorActions #remove {
+      margin-right: auto;
+    }
+    .fileActions {
+      flex-wrap: wrap;
+    }
+    .fileActions button {
+      flex: 1 1 130px;
+      min-height: 46px;
+      font-weight: bold;
     }
     hr {
       width: 100%;
@@ -284,6 +318,95 @@
       padding: 12px;
       margin: 16px 0;
     }
+    .transfer h1 {
+      font-size: 26px;
+      letter-spacing: -0.9px;
+    }
+    .selection {
+      margin: 20px 0;
+      padding: 14px;
+      background: #f7f7f5;
+      border-radius: 12px;
+      gap: 12px;
+    }
+    .swatch {
+      width: 42px;
+      height: 42px;
+      flex: none;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: #ffebae;
+      border: 1px solid #0000000c;
+    }
+    .selection div {
+      min-width: 0;
+    }
+    .selection h2 {
+      font-size: 16px;
+      letter-spacing: -0.3px;
+      margin: 0 0 4px;
+    }
+    .selection small,
+    .transfer p {
+      font-size: 14px;
+      color: #595954;
+      line-height: 1.45;
+    }
+    .transfer p {
+      display: block;
+      margin: 8px 0 18px;
+    }
+    .transfer p:empty {
+      display: none;
+    }
+    .transfer > button,
+    .transfer form button {
+      width: 100%;
+      padding: 13px;
+      font-weight: bold;
+    }
+    #sendToBoard,
+    #copyCards:not(.primary),
+    #shareFile {
+      border: 1px solid #d6d6d0;
+    }
+    #sendToBoard {
+      margin-bottom: 8px;
+    }
+    .transfer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      color: #242422;
+      font-weight: bold;
+      text-underline-offset: 3px;
+    }
+    .transfer details {
+      margin-top: 20px;
+      padding-top: 17px;
+      border-top: 1px solid #e8e8e5;
+    }
+    .transfer summary {
+      font-size: 14px;
+      color: #51514e;
+      cursor: pointer;
+    }
+    .transfer form p {
+      margin: 12px 0 0;
+    }
+    .transfer [role="alert"] {
+      margin: 0 0 12px;
+      color: #b3311e;
+    }
+    button:disabled {
+      cursor: default;
+      opacity: 0.55;
+    }
+    dialog input[type="url"]:focus,
+    header label:focus-within {
+      box-shadow: 0 0 0 2px var(--red);
+    }
     #menu {
       display: none;
     }
@@ -295,6 +418,9 @@
       color: white;
       border-radius: 10px;
       padding: 14px;
+      width: max-content;
+      max-width: 90vw;
+      overflow-wrap: anywhere;
       transform: translateX(-50%);
       z-index: 5;
     }
@@ -305,6 +431,16 @@
       margin-top: auto;
       padding-top: 30px;
     }
+    #profile a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: #242422;
+      font-weight: 600;
+    }
+    #profile a:hover { background: #eaeae6; border-radius: 9px; }
     .avatar {
       background: #282825;
       color: white;
@@ -347,7 +483,57 @@
         display: none;
       }
     }
+    #quickNote {
+      display: none;
+    }
+    @media (max-width: 800px) {
+      #quickNote {
+        display: inline-flex;
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+      }
+      input, textarea, select {
+        font-size: 16px;
+      }
+      button, .transfer summary, .transfer a, article button {
+        min-height: 44px;
+        min-width: 44px;
+      }
+      .transfer summary {
+        line-height: 44px;
+      }
+      article:hover {
+        transform: none;
+      }
+      dialog {
+        max-height: 90dvh;
+      }
+      textarea {
+        height: 33dvh;
+      }
+      header label {
+        min-width: 0;
+      }
+    }
     @media (max-width: 570px) {
+      dialog {
+        padding: 18px;
+        max-width: 94vw;
+      }
+      .transfer h1 {
+        font-size: 22px;
+      }
+      dialog button {
+        gap: 5px;
+      }
+      .editorActions {
+        gap: 3px;
+        font-size: 14px;
+      }
+      dialog .primary {
+        padding: 12px;
+      }
       #grid {
         grid-template-columns: 1fr;
       }
@@ -365,20 +551,26 @@
       }
     }
   </style>
+  <input id="notePicker" type="file" hidden>
   <aside id="side"></aside>
   <main>
     <header>
       <button id="menu" onclick="side.classList.toggle('open')" title="Menu">
-        <i data-lucide="menu"></i></button
-      ><label
-        ><i data-lucide="search"></i
-        ><input id="q" placeholder="Search notes..." type="search" /><kbd
-          >⌘ K</kbd
-        ></label
-      ><button onclick="connect()">
-        <i data-lucide="table-2"></i>tabl3<i data-lucide="chevron-down"></i>
+        <i data-lucide="menu"></i>
+      </button>
+      <label>
+        <i data-lucide="search"></i>
+        <input id="q" aria-label="Search notes" placeholder="Search notes…" type="search">
+        <kbd>⌘ / Ctrl K</kbd>
+      </label>
+      <button onclick="connect()" title="Send visible notes to tabl3" aria-haspopup="dialog">
+        <i data-lucide="layout-dashboard"></i>tabl3<i data-lucide="chevron-down"></i>
+      </button>
+      <button id="quickNote" class="primary" onclick="create()" title="New note" aria-label="New note">
+        <i data-lucide="plus"></i>
       </button>
     </header>
+    <div id="storageWarning" role="alert" hidden></div>
     <div class="row" id="bar">
       <h1 id="heading"></h1>
       <button
@@ -415,5 +607,6 @@
   <dialog id="modal"></dialog>
   <div role="status" id="toast"></div>
   <script src="icons.js"></script>
+  <script src="not3-file.js"></script>
   <script src="app.js"></script>
 </html>
